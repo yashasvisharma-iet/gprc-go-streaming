@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+option go_package = "./proto";
+
+package greet_service;
+// The greeting service definition.
+service GreetService {
+
+    rpc SayHello (NoParam) returns (HelloReply) {}
+    rpc SayHelloServerStream (NamesList) returns (stream HelloReply) {}
+    
+}
+
+message NamesList {
+    repeated string names = 1;
+}
+
+message NoParam {}
+
+message HelloReply {
+    string message = 1;
+}
