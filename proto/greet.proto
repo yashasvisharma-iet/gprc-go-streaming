@@ -6,9 +6,18 @@ package greet_service;
 // The greeting service definition.
 service GreetService {
 
-    rpc SayHello (NoParam) returns (HelloReply) {}
-    rpc SayHelloServerStream (NamesList) returns (stream HelloReply) {}
-    
+    rpc SayHello (NoParam) returns (HelloResponse);
+    rpc SayHelloServerStream (NamesList) returns (stream HelloResponse);
+    rpc SayHelloClientStream (stream HelloRequest) returns (MessageList);
+    rpc SayHelloBidirectionalStream (stream HelloRequest) returns (stream HelloResponse);
+}
+
+message HelloRequest {
+    string name = 1;
+}   
+
+message MessageList {
+    repeated string messages = 1;
 }
 
 message NamesList {
@@ -17,6 +26,6 @@ message NamesList {
 
 message NoParam {}
 
-message HelloReply {
+message HelloResponse {
     string message = 1;
 }
